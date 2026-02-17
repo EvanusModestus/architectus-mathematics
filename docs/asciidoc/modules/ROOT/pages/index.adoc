@@ -12,19 +12,19 @@ The architecture of logic and proof.
 |===
 |Area |Topics
 
-|**xref:foundations/index.adoc[Foundations]**
+|**Foundations**
 |Logic, proofs, set theory, number theory
 
-|**xref:calculus/index.adoc[Calculus]**
+|**Calculus**
 |Limits, differentiation, integration, series
 
-|**xref:linear-algebra/index.adoc[Linear Algebra]**
+|**Linear Algebra**
 |Vectors, matrices, transformations, eigenvalues
 
-|**xref:statistics/index.adoc[Statistics]**
+|**Statistics**
 |Probability, distributions, inference
 
-|**xref:applied/index.adoc[Applied]**
+|**Applied**
 |Cryptography, signal processing, optimization
 |===
 
@@ -60,6 +60,6 @@ Connects five fundamental constants: stem:[e], stem:[i], stem:[\pi], stem:[1], a
 
 == Related
 
-* xref:radio::signal-processing.adoc[Signal Processing] — RF mathematics
-* xref:navigation::celestial/index.adoc[Celestial Navigation] — Spherical trigonometry
-* xref:security::crypto/index.adoc[Cryptography] — Number theory applications
+* xref:radio::index.adoc[Radio] — RF mathematics
+* xref:navigation::index.adoc[Navigation] — Spherical trigonometry
+* xref:security::index.adoc[Security] — Number theory applications
