@@ -1,0 +1,187 @@
+= Signal Processing
+:description: Fourier analysis and digital signal processing
+:navtitle: Signal Processing
+:stem: latexmath
+
+[.lead]
+From time domain to frequency domain and back.
+
+== Fourier Series
+
+Any periodic function can be decomposed into sinusoids:
+
+[stem]
+++++
+f(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \left[ a_n \cos(n\omega_0 t) + b_n \sin(n\omega_0 t) \right]
+++++
+
+Where:
+
+[stem]
+++++
+a_n = \frac{2}{T} \int_0^T f(t) \cos(n\omega_0 t) \, dt
+++++
+
+[stem]
+++++
+b_n = \frac{2}{T} \int_0^T f(t) \sin(n\omega_0 t) \, dt
+++++
+
+== Fourier Transform
+
+=== Continuous
+
+For non-periodic signals:
+
+[stem]
+++++
+F(\omega) = \int_{-\infty}^{\infty} f(t) e^{-i\omega t} \, dt
+++++
+
+Inverse:
+
+[stem]
+++++
+f(t) = \frac{1}{2\pi} \int_{-\infty}^{\infty} F(\omega) e^{i\omega t} \, d\omega
+++++
+
+=== Discrete (DFT)
+
+For sampled signals:
+
+[stem]
+++++
+X[k] = \sum_{n=0}^{N-1} x[n] e^{-i 2\pi kn/N}
+++++
+
+=== Fast Fourier Transform (FFT)
+
+Cooley-Tukey algorithm reduces complexity from stem:[O(N^2)] to stem:[O(N \log N)].
+
+For audio at 44.1 kHz, real-time spectrum analysis becomes practical.
+
+== Sampling Theory
+
+=== Nyquist-Shannon Theorem
+
+A signal can be perfectly reconstructed from samples if:
+
+[stem]
+++++
+f_s > 2 f_{max}
+++++
+
+Where stem:[f_s] is sample rate and stem:[f_{max}] is highest frequency component.
+
+=== Aliasing
+
+Sampling below Nyquist causes frequency folding:
+
+* 22 kHz signal sampled at 44.1 kHz → correctly captured
+* 30 kHz signal sampled at 44.1 kHz → aliases to 14.1 kHz
+
+Anti-aliasing filters remove frequencies above stem:[f_s/2] before sampling.
+
+== Convolution
+
+=== Definition
+
+[stem]
+++++
+(f * g)(t) = \int_{-\infty}^{\infty} f(\tau) g(t - \tau) \, d\tau
+++++
+
+=== Convolution Theorem
+
+Convolution in time domain = multiplication in frequency domain:
+
+[stem]
+++++
+\mathcal{F}\{f * g\} = \mathcal{F}\{f\} \cdot \mathcal{F}\{g\}
+++++
+
+This is why FFT is fundamental: filters become simple multiplications.
+
+== Digital Filters
+
+=== FIR (Finite Impulse Response)
+
+[stem]
+++++
+y[n] = \sum_{k=0}^{M} b_k x[n-k]
+++++
+
+* Always stable
+* Linear phase possible
+* Higher order needed for sharp cutoffs
+
+=== IIR (Infinite Impulse Response)
+
+[stem]
+++++
+y[n] = \sum_{k=0}^{M} b_k x[n-k] - \sum_{j=1}^{N} a_j y[n-j]
+++++
+
+* More efficient (fewer coefficients)
+* Can be unstable
+* Nonlinear phase
+
+=== Common Types
+
+[cols="2,3"]
+|===
+|Filter |Purpose
+
+|**Low-pass** |Remove high frequencies (anti-aliasing, smoothing)
+|**High-pass** |Remove low frequencies (DC removal, bass cut)
+|**Band-pass** |Isolate frequency range (radio tuning)
+|**Notch** |Remove specific frequency (hum removal)
+|===
+
+== Z-Transform
+
+Digital equivalent of Laplace transform:
+
+[stem]
+++++
+X(z) = \sum_{n=-\infty}^{\infty} x[n] z^{-n}
+++++
+
+=== Transfer Function
+
+For LTI systems:
+
+[stem]
+++++
+H(z) = \frac{Y(z)}{X(z)} = \frac{\sum_{k=0}^{M} b_k z^{-k}}{1 + \sum_{j=1}^{N} a_j z^{-j}}
+++++
+
+Poles inside unit circle → stable system.
+
+== Applications
+
+=== Audio
+
+* **Compression**: MP3, AAC use psychoacoustic models + transform coding
+* **Effects**: Reverb, chorus, EQ via convolution/filtering
+* **Analysis**: Pitch detection, spectrograms
+
+=== Communications
+
+* **Modulation**: Shifting signals to carrier frequencies
+* **Coding**: Error correction, compression
+* **Equalization**: Compensating channel effects
+
+=== Image Processing
+
+2D Fourier transform for:
+
+* Filtering (blur, sharpen, edge detection)
+* Compression (JPEG uses DCT)
+* Analysis (pattern recognition)
+
+== Related
+
+* xref:music::violin/acoustics.adoc[Violin Acoustics] — Wave equations and harmonics
+* xref:applied/index.adoc[Applied Mathematics] — Overview
+* xref:radio::index.adoc[Radio] — RF signal processing

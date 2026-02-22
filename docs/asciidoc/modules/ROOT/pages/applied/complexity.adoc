@@ -1,0 +1,160 @@
+= Computational Complexity
+:description: Algorithm analysis and complexity theory
+:navtitle: Complexity
+:stem: latexmath
+
+[.lead]
+Measuring what can be computed, and at what cost.
+
+== Big-O Notation
+
+=== Definition
+
+stem:[f(n) = O(g(n))] if there exist constants c and stem:[n_0] such that:
+
+[stem]
+++++
+f(n) \leq c \cdot g(n) \quad \forall n \geq n_0
+++++
+
+=== Common Classes
+
+[cols="1,2,2"]
+|===
+|Complexity |Name |Example
+
+|stem:[O(1)] |Constant |Array index access
+|stem:[O(\log n)] |Logarithmic |Binary search
+|stem:[O(n)] |Linear |Linear search
+|stem:[O(n \log n)] |Linearithmic |Merge sort, FFT
+|stem:[O(n^2)] |Quadratic |Bubble sort, naive matrix multiply
+|stem:[O(n^3)] |Cubic |Standard matrix multiply
+|stem:[O(2^n)] |Exponential |Subset enumeration
+|stem:[O(n!)] |Factorial |Permutation enumeration
+|===
+
+=== Growth Rates
+
+For n = 1,000,000:
+
+[cols="1,1"]
+|===
+|stem:[O(\log n)] |~20 operations
+|stem:[O(n)] |1,000,000 operations
+|stem:[O(n \log n)] |~20,000,000 operations
+|stem:[O(n^2)] |1,000,000,000,000 operations
+|===
+
+== Related Notations
+
+=== Big-Omega (Lower Bound)
+
+stem:[f(n) = \Omega(g(n))] if stem:[f(n) \geq c \cdot g(n)] for large n.
+
+=== Big-Theta (Tight Bound)
+
+stem:[f(n) = \Theta(g(n))] if stem:[f(n) = O(g(n))] and stem:[f(n) = \Omega(g(n))].
+
+== Complexity Classes
+
+=== P (Polynomial Time)
+
+Problems solvable in polynomial time by a deterministic Turing machine.
+
+Examples: Sorting, shortest path, linear programming.
+
+=== NP (Nondeterministic Polynomial)
+
+Problems whose solutions can be *verified* in polynomial time.
+
+Examples: SAT, graph coloring, traveling salesman (decision version).
+
+=== NP-Complete
+
+Problems that are:
+
+. In NP
+. Every NP problem reduces to it in polynomial time
+
+If any NP-complete problem has a polynomial solution, then P = NP.
+
+=== NP-Hard
+
+At least as hard as NP-complete, but not necessarily in NP.
+
+Examples: Halting problem, optimal scheduling.
+
+== The P vs NP Problem
+
+[stem]
+++++
+P \stackrel{?}{=} NP
+++++
+
+* If P = NP: Efficient algorithms exist for all verifiable problems
+* If P ≠ NP: Some problems are fundamentally hard to solve
+
+Millennium Prize Problem ($1,000,000).
+
+Cryptographic security assumes P ≠ NP.
+
+== Master Theorem
+
+For recurrences of the form:
+
+[stem]
+++++
+T(n) = aT\left(\frac{n}{b}\right) + f(n)
+++++
+
+Let stem:[c = \log_b a]:
+
+[cols="2,2"]
+|===
+|Condition |Result
+
+|stem:[f(n) = O(n^{c-\epsilon})] |stem:[T(n) = \Theta(n^c)]
+|stem:[f(n) = \Theta(n^c)] |stem:[T(n) = \Theta(n^c \log n)]
+|stem:[f(n) = \Omega(n^{c+\epsilon})] |stem:[T(n) = \Theta(f(n))]
+|===
+
+=== Example: Merge Sort
+
+[stem]
+++++
+T(n) = 2T\left(\frac{n}{2}\right) + O(n)
+++++
+
+Here stem:[a=2, b=2, c=1], and stem:[f(n) = O(n) = O(n^c)].
+
+By case 2: stem:[T(n) = \Theta(n \log n)].
+
+== Amortized Analysis
+
+Average time per operation over a sequence of operations.
+
+=== Example: Dynamic Array
+
+* Single append: stem:[O(n)] worst case (reallocation)
+* n appends: stem:[O(n)] total
+* Amortized: stem:[O(1)] per append
+
+== Space Complexity
+
+Memory usage follows same notation.
+
+[cols="1,2,2"]
+|===
+|Complexity |Example |Implication
+
+|stem:[O(1)] |In-place sort (heapsort) |Fixed memory
+|stem:[O(\log n)] |Recursive binary search stack |Small overhead
+|stem:[O(n)] |Merge sort auxiliary array |Scales with input
+|stem:[O(n^2)] |Naive DP table |May be prohibitive
+|===
+
+== Related
+
+* xref:applied/index.adoc[Applied Mathematics] — Overview
+* xref:automation::index.adoc[Automation] — Algorithm implementation
+* xref:applied/cryptography.adoc[Cryptography] — Security assumptions

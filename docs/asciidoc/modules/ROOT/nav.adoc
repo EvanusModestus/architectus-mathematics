@@ -1,1 +1,8 @@
 * xref:index.adoc[Mathematics]
+
+.Applied
+* xref:applied/index.adoc[Overview]
+* xref:applied/cryptography.adoc[Cryptography]
+* xref:applied/signal-processing.adoc[Signal Processing]
+* xref:applied/complexity.adoc[Complexity]
+* xref:applied/linear-algebra.adoc[Linear Algebra]

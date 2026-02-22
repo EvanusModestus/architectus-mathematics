@@ -1,0 +1,65 @@
+= Applied Mathematics
+:description: Mathematics in technology and computer science
+:navtitle: Applied
+:stem: latexmath
+
+[.lead]
+Where abstract mathematics becomes working code.
+
+== Domains
+
+[cols="1,2,2"]
+|===
+|Area |Mathematics |Applications
+
+|**Cryptography**
+|Number theory, modular arithmetic, elliptic curves
+|TLS, authentication, digital signatures
+
+|**Signal Processing**
+|Fourier analysis, wavelets, linear algebra
+|Audio, image processing, communications
+
+|**Machine Learning**
+|Linear algebra, calculus, probability
+|Classification, prediction, generation
+
+|**Algorithms**
+|Discrete math, graph theory, combinatorics
+|Optimization, search, data structures
+
+|**Graphics**
+|Linear algebra, geometry, calculus
+|3D rendering, physics simulation
+
+|**Networking**
+|Queuing theory, probability, graph theory
+|Traffic modeling, routing, capacity planning
+|===
+
+== Why Theory Matters
+
+[quote]
+____
+There is nothing so practical as a good theory.
+____
+
+Understanding the mathematics behind implementations enables:
+
+* **Debugging** — recognize when algorithms misbehave
+* **Optimization** — know the theoretical limits
+* **Security** — understand attack surfaces
+* **Innovation** — extend existing techniques
+
+== Sections
+
+* xref:applied/cryptography.adoc[Cryptography] — Number theory in security
+* xref:applied/signal-processing.adoc[Signal Processing] — Fourier to filtering
+* xref:applied/complexity.adoc[Complexity] — Algorithm analysis
+* xref:applied/linear-algebra.adoc[Linear Algebra] — Vectors to transformations
+
+== Related
+
+* xref:security::index.adoc[Security] — Applied cryptography
+* xref:music::violin/acoustics.adoc[Violin Acoustics] — Wave equations in practice
+* xref:automation::index.adoc[Automation] — Algorithms in action

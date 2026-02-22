@@ -58,8 +58,19 @@ e^{i\pi} + 1 = 0
 
 Connects five fundamental constants: stem:[e], stem:[i], stem:[\pi], stem:[1], and stem:[0].
 
+== Applied Mathematics
+
+Theory becomes practice:
+
+* xref:applied/index.adoc[Applied Overview] — Mathematics in technology
+* xref:applied/cryptography.adoc[Cryptography] — Number theory in security
+* xref:applied/signal-processing.adoc[Signal Processing] — Fourier to filtering
+* xref:applied/complexity.adoc[Complexity] — Algorithm analysis
+* xref:applied/linear-algebra.adoc[Linear Algebra] — Vectors to transformations
+
 == Related
 
 * xref:radio::index.adoc[Radio] — RF mathematics
 * xref:navigation::index.adoc[Navigation] — Spherical trigonometry
 * xref:security::index.adoc[Security] — Number theory applications
+* xref:music::violin/acoustics.adoc[Violin Acoustics] — Wave equations in music

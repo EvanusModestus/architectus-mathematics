@@ -1,0 +1,169 @@
+= Cryptographic Mathematics
+:description: Number theory foundations of modern cryptography
+:navtitle: Cryptography
+:stem: latexmath
+
+[.lead]
+Security built on mathematical hardness.
+
+== Modular Arithmetic
+
+=== The Foundation
+
+All modern cryptography rests on modular arithmetic:
+
+[stem]
+++++
+a \equiv b \pmod{n} \iff n \mid (a - b)
+++++
+
+Read: "a is congruent to b modulo n" means n divides their difference.
+
+=== Properties
+
+[cols="2,3"]
+|===
+|Property |Statement
+
+|Addition |stem:[(a + b) \mod n = ((a \mod n) + (b \mod n)) \mod n]
+|Multiplication |stem:[(a \cdot b) \mod n = ((a \mod n) \cdot (b \mod n)) \mod n]
+|Exponentiation |stem:[a^k \mod n] computable efficiently via repeated squaring
+|===
+
+== Prime Numbers
+
+=== Fundamental Theorem of Arithmetic
+
+Every integer stem:[n > 1] has a unique prime factorization:
+
+[stem]
+++++
+n = p_1^{e_1} \cdot p_2^{e_2} \cdot \ldots \cdot p_k^{e_k}
+++++
+
+=== Prime Density
+
+The prime counting function stem:[\pi(x)] counts primes up to x:
+
+[stem]
+++++
+\pi(x) \sim \frac{x}{\ln x}
+++++
+
+Probability a random n-bit number is prime: approximately stem:[1/n].
+
+== RSA
+
+=== Key Generation
+
+. Choose large primes p and q
+. Compute stem:[n = pq]
+. Compute stem:[\phi(n) = (p-1)(q-1)]
+. Choose e coprime to stem:[\phi(n)] (commonly 65537)
+. Compute stem:[d \equiv e^{-1} \pmod{\phi(n)}]
+
+Public key: stem:[(n, e)], Private key: stem:[d]
+
+=== Encryption/Decryption
+
+[stem]
+++++
+c = m^e \mod n
+++++
+
+[stem]
+++++
+m = c^d \mod n
+++++
+
+=== Security Basis
+
+RSA security relies on the **integer factorization problem**:
+
+Given stem:[n = pq], finding p and q is computationally hard for large n.
+
+Current recommendation: stem:[n] should be at least 2048 bits.
+
+== Discrete Logarithm
+
+=== The Problem
+
+Given generator g, prime p, and stem:[y = g^x \mod p]:
+
+Finding x is the **discrete logarithm problem** (DLP).
+
+=== Diffie-Hellman Key Exchange
+
+. Alice and Bob agree on public p, g
+. Alice: choose secret a, compute stem:[A = g^a \mod p]
+. Bob: choose secret b, compute stem:[B = g^b \mod p]
+. Exchange A and B publicly
+. Shared secret: stem:[K = B^a = A^b = g^{ab} \mod p]
+
+== Elliptic Curves
+
+=== Definition
+
+Curves of the form:
+
+[stem]
+++++
+y^2 = x^3 + ax + b
+++++
+
+over a finite field stem:[\mathbb{F}_p].
+
+=== Point Addition
+
+Points on the curve form a group under a geometric addition operation.
+
+=== ECDSA
+
+Elliptic Curve Digital Signature Algorithm:
+
+* 256-bit key provides ~128-bit security
+* Same security as 3072-bit RSA with smaller keys
+* Standard for TLS, SSH, code signing
+
+== Hash Functions
+
+=== Requirements
+
+A cryptographic hash stem:[H: \{0,1\}^* \to \{0,1\}^n] must satisfy:
+
+[cols="2,3"]
+|===
+|Property |Definition
+
+|**Preimage resistance** |Given h, hard to find m where stem:[H(m) = h]
+|**Second preimage** |Given m, hard to find stem:[m' \neq m] where stem:[H(m) = H(m')]
+|**Collision resistance** |Hard to find any stem:[m \neq m'] where stem:[H(m) = H(m')]
+|===
+
+=== Birthday Bound
+
+By the birthday paradox, finding collisions in an n-bit hash requires approximately stem:[2^{n/2}] operations.
+
+SHA-256 (n=256): collision attack requires stem:[~2^{128}] operations.
+
+== Symmetric Encryption
+
+=== AES
+
+Block cipher operating on 128-bit blocks.
+
+Key schedule expands key into round keys:
+
+* AES-128: 10 rounds
+* AES-192: 12 rounds
+* AES-256: 14 rounds
+
+=== Security Level
+
+Symmetric key of n bits provides n-bit security (brute force: stem:[2^n] operations).
+
+== Related
+
+* xref:applied/index.adoc[Applied Mathematics] — Overview
+* xref:security::index.adoc[Security] — Practical applications
+* xref:index.adoc[Mathematics] — Foundations
